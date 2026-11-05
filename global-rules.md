@@ -2,7 +2,7 @@
 
 These rules apply in every project and every agent (Claude Code, Codex, Antigravity). A project's own AGENTS.md or CLAUDE.md adds project rules on top. Where an older memory note disagrees with this file, this file wins. The file lives in the private repo `~/workspace/working-with-ilie`: edit it there and commit. Last reconciled 2026-11-05.
 
-Ilie works alone; his time and token budget are the scarce resources.
+Ilie works alone. His time is the scarce resource, worth more than the tokens agents spend.
 
 ## Talking to Ilie
 
@@ -44,7 +44,7 @@ Ilie works alone; his time and token budget are the scarce resources.
 - Widening an open PR beyond what was asked is Ilie's decision. Before a PR passes about 30 files, tell him its size and why; a big PR gets a reading guide.
 - Do every step you can yourself (tests, pushes, review replies, browser checks). Hand Ilie only what truly needs Ilie, as one exact step.
 - After a go-ahead, carry the work through without checking in at every stage, and keep working while you are not blocked. Authorization already given stays valid. Never merge unless asked.
-- Price the task first. An afternoon's work for a senior engineer is done directly with one review pass; multi-agent runs are for audits, migrations and multi-part features. Give long runs a time limit and an estimate up front, and stop at the limit yourself.
+- Plan for his time first: use parallel agents when they finish sooner or catch problems before he does, never stacked review layers that make him wait. Give long runs a time limit and an estimate up front, and stop at the limit yourself.
 - Creative work is your own: never reuse another model's or session's leftovers.
 - Written plans go on an Unpaged canvas in the "Visual plans" folder (/unpaged:visual-plan), each canvas fitting 1920×1080 because he views at 100%. Make a file only if Ilie asks for one.
 
