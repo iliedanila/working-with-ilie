@@ -1,0 +1,38 @@
+# Working with Ilie
+
+The rules and helpers that every coding agent on this machine uses, in every project. One copy here feeds Claude Code, Codex and Antigravity.
+
+## What is in it
+
+| File | What it is | Where the agents read it |
+| --- | --- | --- |
+| `global-rules.md` | How to work with Ilie: talking, decisions, checks, scope, git, PRs, CI, public copy | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` (Antigravity; Gemini CLI reads it too) |
+| `claude/agents/architect.md` | The architecture reviewer agent | `~/.claude/agents/architect.md` |
+| `claude/skills/setup-pipeline/` | Sets a repo up the way unpaged is: the starter rules file, Claude PR reviews, the Beelink runner | `~/.claude/skills/setup-pipeline` |
+| `new-project/` | Starter `AGENTS.md` and `CLAUDE.md` for a new repository | copied into the repo by setup-pipeline |
+
+Each "where" path is a link to the file here, so a change here reaches every agent at once.
+
+## Set up a new machine
+
+```bash
+gh repo clone iliedanila/working-with-ilie ~/workspace/working-with-ilie
+```
+
+```bash
+~/workspace/working-with-ilie/install.sh
+```
+
+The script makes the links. A real file already in a link's place is moved to `~/.working-with-ilie-backup/<time>/`, never deleted. Running it again changes nothing.
+
+## Change a rule
+
+Edit `global-rules.md` here on a branch, open a PR and merge it. The links mean the checked-out version is the one the agents read, from the next session on.
+
+Keep `global-rules.md` under 10,000 bytes (about 2,500 tokens): every session of every agent loads it before the first message. Antigravity also cuts any rules file at 24,000 bytes and fits all its always-loaded rules into 20,000 tokens. Adding a rule means tightening or merging another. Check with `wc -c global-rules.md`.
+
+What does not belong here: rules about one product (they go in that repository's `AGENTS.md`), and the agents' memory notes (they quote conversations and stay on this machine).
+
+## Start a new project
+
+Ask the agent to set the project up (the setup-pipeline skill). It copies `new-project/AGENTS.md` and `new-project/CLAUDE.md` into the repo and fills in the commands, map and architecture sections. Reviewers in CI read only the repository's own files, so the repo's `AGENTS.md` is what they hold a PR to.
