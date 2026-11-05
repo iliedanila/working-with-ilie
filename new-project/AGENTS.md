@@ -1,0 +1,42 @@
+# AGENTS.md
+
+Shared guidance for coding agents and automated reviewers working on <project>. It applies to the whole repository. Agent-specific files such as CLAUDE.md point here instead of keeping their own rules. Each agent's personal rules (`~/.claude/CLAUDE.md` and its copies) load on top of this file; automated reviewers in CI see only this file, so every rule a review should hold to is written here.
+
+## Commands and checks
+
+<!-- Fill in: install, serve, build, lint, unit tests, browser tests. Say which checks run before a push and which only in CI. -->
+
+## Repository map
+
+<!-- Fill in: one line per app, library or service, and what it is for. -->
+
+## Read before changing
+
+<!-- Fill in as decisions land: an area, then the decision record or doc to read before changing it. -->
+
+## Architecture rules
+
+<!-- Fill in: the boundaries that must never be crossed: dependency direction, where state changes happen, what stays on the server, what never reaches logs. -->
+
+## Working agreement
+
+- Verify facts from the current checkout before asserting them. If a check errors or returns nothing, say so instead of reporting success.
+- Before editing, read the relevant code, tests, docs and `git status`. Keep changes that are not yours.
+- Make the smallest change that does what was asked: no unrelated refactors, premature abstractions, broad reformatting or speculative error handling.
+- For a bug, find the root cause and add a focused reproduction test when practical. No speculative fixes.
+- Behaviour changes come with focused tests. Documentation changes in the same PR as the behaviour it describes.
+- Browser tests wait for observable conditions, never fixed sleeps.
+- Use the repository's pinned dependencies; install or update only when the task needs it.
+- No destructive, deployment or publishing actions without clear authorization.
+
+## Git and PRs
+
+- Never commit to `main`; work on a branch.
+- Conventional Commit subjects such as `feat(editor): ...`, `fix(export): ...` or `docs: ...`.
+- A multi-phase feature is one branch with one self-reviewed commit per phase and one PR, merged with a merge commit, never squashed.
+- A PR explains the change, lists the checks run and shows screenshots for visible work.
+- Address review comments as one batch: for each, find every place that does the same job and fix them the way their neighbours already do, then run the checks once and push once.
+
+## Handoff
+
+Summarize what changed, why, and the exact checks run. Call out skipped checks, risks and assumptions separately; do not present unverified behaviour as complete.

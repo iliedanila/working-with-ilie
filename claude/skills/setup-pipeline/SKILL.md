@@ -1,6 +1,6 @@
 ---
 name: setup-pipeline
-description: Replicate the unpaged CI pipeline in another repo — Claude PR reviews via claude-code-action on the user's Max subscription, plus the Beelink self-hosted runner. Use when Ilie asks for "the same pipeline/review as unpaged", Claude-reviewed PRs, or free CI minutes in a new or existing repo.
+description: Replicate the unpaged setup in another repo — the starter AGENTS.md rules file, Claude PR reviews via claude-code-action on the user's Max subscription, plus the Beelink self-hosted runner. Use when Ilie starts a new project, or asks for "the same pipeline/review as unpaged", Claude-reviewed PRs, or free CI minutes in a new or existing repo.
 ---
 
 # Set up the unpaged-style pipeline in this repo
@@ -11,10 +11,14 @@ Reference implementation (fetch files with `gh api repos/iliedanila/unpaged/cont
 - `.github/workflows/_functions-tests.yml` — the `runner:` input pattern for keeping some callers on hosted runners
 - `docs/self-hosted-runner.md` — Beelink runbook (box prereqs are already done)
 
+## Part 0 — Project rules
+
+If the repo has no `AGENTS.md`, start it from the starter kit in `~/workspace/working-with-ilie/new-project/` (`AGENTS.md` plus a `CLAUDE.md` that imports it). Fill in its commands, map and architecture sections from the repo itself; leave a section's comment in place when the repo gives nothing to say yet. The Claude review in CI reads only the repo's own files, never Ilie's personal rules, so the repo's rules file is the review bar in Part 1. If the repo already has an `AGENTS.md` or `CLAUDE.md`, keep it and suggest only the missing working-agreement lines.
+
 ## Part 1 — Claude PR review
 
 1. Copy `claude-review.yml` from the reference repo. Keep: triggers (`opened, ready_for_review, synchronize, reopened`), draft skip, per-PR concurrency with cancel-in-progress, 60-min timeout, `claude_code_oauth_token` auth, the allowedTools list, and the `claude_args` pin `--model claude-opus-5` + `--effort max` (user decision 2026-07-24, reversing the earlier "ride the Max default" — the default resolved to `claude-sonnet-5`). No `--fallback-model`: an unavailable Opus 5 should fail loudly, not silently review on a weaker model. Both settings go through `claude_args`; `--max-tokens` is not a CLI flag and would fail the run.
-2. Rewrite the prompt's review bar for THIS repo: if it has a CLAUDE.md, make that the bar; otherwise correctness bugs, missing tests, and the repo's own conventions. Keep the output rules verbatim: inline comments per issue, ONE summary comment, no style nits, no invented findings on clean diffs.
+2. Rewrite the prompt's review bar for THIS repo: if it has an AGENTS.md or CLAUDE.md (Part 0), make that the bar; otherwise correctness bugs, missing tests, and the repo's own conventions. Keep the output rules verbatim: inline comments per issue, ONE summary comment, no style nits, no invented findings on clean diffs.
 3. Secret (user-only, interactive): `claude setup-token`, then `gh secret set CLAUDE_CODE_OAUTH_TOKEN --repo <owner>/<repo>`. The token is account-level — if the user saved one, it can be reused across repos.
 4. Expect the anti-tamper green-skip: the action refuses to run until the workflow file exists identically on the default branch. The PR adding it "passes" in ~20s without reviewing; real reviews start on the first PR after merge. Verify with a small smoke PR (plant a subtle bug; close unmerged).
 
