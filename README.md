@@ -1,14 +1,14 @@
 # Working with Ilie
 
-The rules and helpers that every coding agent on this machine uses, in every project. One copy here feeds Claude Code, Codex and Antigravity.
+The rules and helpers that every coding agent on this machine uses, in every project. One copy here feeds Claude Code, Codex, Antigravity and the GitHub Copilot app.
 
 ## What is in it
 
 | File | What it is | Where the agents read it |
 | --- | --- | --- |
-| `global-rules.md` | How to work with Ilie: talking, decisions, checks, scope, git, PRs, CI, public copy | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` (Antigravity; Gemini CLI reads it too) |
-| `claude/agents/architect.md` | The architecture reviewer agent | `~/.claude/agents/architect.md` |
-| `claude/skills/setup-pipeline/` | Sets a repo up the way unpaged is: the starter rules file, Claude PR reviews, the Beelink runner | `~/.claude/skills/setup-pipeline` |
+| `global-rules.md` | How to work with Ilie: talking, decisions, checks, scope, git, PRs, CI, public copy | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` (Antigravity; Gemini CLI reads it too), `~/.copilot/copilot-instructions.md` (the Copilot app and Copilot CLI) |
+| `claude/agents/architect.md` | The architecture reviewer agent | `~/.claude/agents/architect.md`, `~/.copilot/agents/architect.agent.md` |
+| `claude/skills/setup-pipeline/` | Sets a repo up the way unpaged is: the starter rules file, Claude PR reviews, the Beelink runner | `~/.claude/skills/setup-pipeline`, `~/.copilot/skills/setup-pipeline` |
 | `new-project/` | Starter `AGENTS.md` and `CLAUDE.md` for a new repository | copied into the repo by setup-pipeline |
 
 Each "where" path is a link to the file here, so a change here reaches every agent at once.
@@ -23,7 +23,9 @@ gh repo clone iliedanila/working-with-ilie ~/workspace/working-with-ilie
 ~/workspace/working-with-ilie/install.sh
 ```
 
-The script makes the links. A real file already in a link's place is moved to `~/.working-with-ilie-backup/<time>/`, never deleted. Running it again changes nothing.
+The script makes the links. A real file already in a link's place is moved to `~/.working-with-ilie-backup/<time>/`, never deleted. Running it again changes nothing. If `COPILOT_HOME` is set, the Copilot links go there instead of `~/.copilot`.
+
+In the Copilot app the rules, the architect agent and the setup-pipeline skill apply from the next new chat. The skill shows under Customize → Installed → Skills as "Personal"; the rules and the agent show only inside a chat.
 
 ## Change a rule
 

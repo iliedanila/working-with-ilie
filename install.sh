@@ -32,3 +32,10 @@ link global-rules.md "$HOME/.gemini/GEMINI.md"
 # Claude Code's personal agent and skill.
 link claude/agents/architect.md "$HOME/.claude/agents/architect.md"
 link claude/skills/setup-pipeline "$HOME/.claude/skills/setup-pipeline"
+
+# The GitHub Copilot app (and Copilot CLI): the same rules, agent and skill.
+# Copilot reads the agent's Claude tool names as its own (Read is its view tool).
+COPILOT="${COPILOT_HOME:-$HOME/.copilot}"
+link global-rules.md "$COPILOT/copilot-instructions.md"
+link claude/agents/architect.md "$COPILOT/agents/architect.agent.md"
+link claude/skills/setup-pipeline "$COPILOT/skills/setup-pipeline"
