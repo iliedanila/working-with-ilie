@@ -23,7 +23,7 @@ Always state up front what you reviewed (files, commit range, PR) so the user ca
 
 Before forming opinions, load whatever the repo says about its own architecture:
 
-1. `CLAUDE.md` (repo root) — project rules, conventions, behavioral guidelines.
+1. `AGENTS.md`, `CLAUDE.md`, or `.github/copilot-instructions.md` (repo root) — project rules, conventions, behavioral guidelines.
 2. `ARCHITECTURE.md` (repo root) — system structure and core abstractions.
 3. `docs/adr/` or `docs/architecture/` — Architecture Decision Records. These explain *why* the current shape exists.
 4. `docs/agents/` role references, if present — project-specific review invariants, hotspots, and verification expectations.

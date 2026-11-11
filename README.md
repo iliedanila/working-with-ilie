@@ -1,13 +1,14 @@
 # Working with Ilie
 
-The rules and helpers that every coding agent on this machine uses, in every project. One copy here feeds Claude Code, Codex, Antigravity and the GitHub Copilot app.
+The rules and helpers that every coding agent on this machine uses, in every project. One copy here feeds Claude Code, Codex, Antigravity and GitHub Copilot.
 
 ## What is in it
 
 | File | What it is | Where the agents read it |
 | --- | --- | --- |
-| `global-rules.md` | How to work with Ilie: talking, decisions, checks, scope, git, PRs, CI, public copy | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` (Antigravity; Gemini CLI reads it too), `~/.copilot/copilot-instructions.md` (the Copilot app and Copilot CLI) |
-| `claude/agents/architect.md` | The architecture reviewer agent | `~/.claude/agents/architect.md`, `~/.copilot/agents/architect.agent.md` |
+| `global-rules.md` | How to work with Ilie: talking, decisions, checks, scope, git, PRs, CI, public copy | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` (Antigravity; Gemini CLI reads it too), `~/.copilot/copilot-instructions.md` |
+| `claude/agents/architect.md` | The architecture reviewer agent | `~/.claude/agents/architect.md` |
+| `copilot/agents/architect.agent.md` | The architecture reviewer agent, using GitHub Copilot's tool names | `~/.copilot/agents/architect.agent.md` |
 | `claude/skills/setup-pipeline/` | Sets a repo up the way unpaged is: the starter rules file, Claude PR reviews, the Beelink runner | `~/.claude/skills/setup-pipeline`, `~/.copilot/skills/setup-pipeline` |
 | `new-project/` | Starter `AGENTS.md` and `CLAUDE.md` for a new repository | copied into the repo by setup-pipeline |
 
@@ -23,9 +24,14 @@ gh repo clone iliedanila/working-with-ilie ~/workspace/working-with-ilie
 ~/workspace/working-with-ilie/install.sh
 ```
 
-The script makes the links. A real file already in a link's place is moved to `~/.working-with-ilie-backup/<time>/`, never deleted. Running it again changes nothing. If `COPILOT_HOME` is set, the Copilot links go there instead of `~/.copilot`.
+The script makes the links and configures GitHub Copilot (`~/.copilot/settings.json` and `~/.copilot/mcp-config.json`: no AI co-author lines on commits, Intelligence tier, maximum reasoning effort, the Unpaged plugin marketplace and the Unpaged MCP server, plus installing `unpaged@unpaged` when the Copilot runtime is already unpacked). A real file already in a link's place is moved to `~/.working-with-ilie-backup/<time>/`, never deleted. Running it again changes nothing.
 
-In the Copilot app the rules, the architect agent and the setup-pipeline skill apply from the next new chat. The skill shows under Customize → Installed → Skills as "Personal"; the rules and the agent show only inside a chat.
+On a new Mac using the GitHub Copilot desktop app, finish these one-time UI steps in the app:
+
+1. Open **GitHub Copilot** and sign in to GitHub (if you ran `install.sh` before opening the app once, run `~/workspace/working-with-ilie/install.sh` one more time so it installs the Unpaged plugin).
+2. Open **Settings** and turn off adding Copilot as a commit co-author (the desktop app stores its own commit co-author toggle separately from `~/.copilot/settings.json`).
+3. Click **Customize** in the sidebar, choose **MCP**, and sign in to **Unpaged** so visual plans and canvas tools can reach your account.
+4. Keep **Settings → Sessions → Instructions → App instructions** empty for local folders and worktrees — local sessions already load `~/.copilot/copilot-instructions.md`, so pasting the rules there too would send them twice. Paste `global-rules.md` there only if you run remote Cloud sessions on GitHub's servers.
 
 ## Change a rule
 

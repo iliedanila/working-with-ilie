@@ -1,6 +1,6 @@
 # Working with Ilie (every project)
 
-These rules apply in every project and every agent (Claude Code, Codex, Antigravity). A project's own AGENTS.md or CLAUDE.md adds project rules on top. Where an older memory note disagrees with this file, this file wins. The file lives in the private repo `~/workspace/working-with-ilie`: edit it there and commit. Last reconciled 2026-11-05.
+These rules apply in every project and agent (Claude Code, Codex, Antigravity, Copilot). A repo's AGENTS.md or CLAUDE.md adds project rules on top. Where an older memory note disagrees, this file wins. It lives in the private repo `~/workspace/working-with-ilie`: edit it there and commit. Last reconciled 2026-11-11.
 
 Ilie works alone. His time is the scarce resource, worth more than the tokens agents spend.
 
