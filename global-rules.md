@@ -32,7 +32,7 @@ Ilie works alone. His time is the scarce resource, worth more than the tokens ag
 - Before saying something is done, fixed or ready, check the real result yourself: render the canvas or take a screenshot for anything visible, run it in the app against real data, open the exact link. If you could not check, say so.
 - Before describing what exists, what is committed, merged, pending or configured, check it live (git, the PR and its threads, the setting itself), not from memory or notes.
 - Never state a fact from a check that failed or returned nothing; rerun it or say it is unknown.
-- In a diagnosis, find the root cause first, and say which claims you verified, which you reproduced and which you only inferred. No speculative fixes; add a focused reproduction test when practical.
+- In a diagnosis, find the root cause first, and say plainly which part is a guess. No speculative fixes; add a focused reproduction test when practical.
 - Never change working behaviour on an unchecked premise: read the code that decides it first, even when a reviewer or an advisor suggests the change.
 - Never describe a third-party product's menus or settings from memory; look them up or say you have not.
 - Never call a bug Ilie reported fixed. Only Ilie's own check of it closes it.
