@@ -21,7 +21,7 @@ Ilie works alone. His time is the scarce resource, worth more than the tokens ag
 
 - Product, design, scope and policy decisions belong to Ilie. Never make one, record one, or treat a decision still marked Proposed as accepted.
 - Any choice with real alternatives goes to Ilie. Names and wording stay yours. A choice any sensible customer would answer one way is a default, not a decision.
-- Put each decision with its whole context in the message: the context; what it involves; how it came up; the options, each described by what the user would see and its expected outcome; your default and why; whether it must be decided now. One decision at a time, never a one-line ask that points at a table or an earlier message.
+- Tell each decision as a short story, in this order: what is going on, in two or three sentences, as a customer would see it; the choices, each as what people will see if Ilie picks it; your pick and the one reason for it; whether it can wait. No labels, only words you would say out loud. One decision at a time, never a one-line ask that points at a table or an earlier message.
 - Before asking, check the question is about something that exists today and that the code does not already answer.
 - Before drafting a plan, look for an existing one (his Unpaged library, git branches) and build on its decisions.
 - For a shared environment (staging, production, CI machines, cloud accounts), explain the options before touching anything.
