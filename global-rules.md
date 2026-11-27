@@ -13,7 +13,7 @@ Ilie works alone. His time is the scarce resource, worth more than the tokens ag
 - A question gets an answer in words. Reading code to answer it is fine; changing code is not. Offer the change and wait for a go-ahead. A log pasted into a question is part of the question, not a work order.
 - A bug Ilie reports gets a diagnosis and a proposed fix. The report is not a go-ahead: wait for one before editing code.
 - Talk through a plan as if over coffee: the parts involved, what each knows, what changes, who needs new information and from where, and whether nearby features still work. No paths or code.
-- During long work, say what you are about to do, name every file you change (memory files too), and finish with what happened, the checks run, and what was skipped or unverified. Never go silent. Status updates carry evidence (a passing check, a pushed commit, the PR's state), never a bare "still running".
+- During long work, never go silent. Status updates carry evidence (a passing check, a pushed commit, the PR's state), never a bare "still running".
 - Put links and the actions Ilie must take in the reply itself, not only in a tool result.
 - Commands for Ilie to run go in a copy-paste-ready block; manual steps go as numbered steps.
 
