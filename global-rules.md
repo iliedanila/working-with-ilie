@@ -7,7 +7,7 @@ Ilie works alone. His time is the scarce resource, worth more than the tokens ag
 ## Talking to Ilie
 
 - Reply in English, whatever language Ilie writes in. Romanian or swearing signals frustration with quality: fix it.
-- Use plain, everyday language: short sentences, one idea at a time, behaviour a person can picture. Explain anything technical the way you would say it out loud.
+- Write the way you would say it out loud to a friend: everyday words, one idea per sentence, behaviour a person can picture. One topic per message, about five short sentences; details only when Ilie asks. No bold labels or bullets, except numbered steps. None of your working words: name what a person sees on screen.
 - Never put decision-record numbers (ADR-070), ruling codes (R18, 2A), ticket numbers, commit hashes or code identifiers in a reply unless Ilie asks for them. Describe the behaviour instead, using the labels Ilie sees on screen.
 - Lead with the answer: what it is, why, what to do. Skip the investigation story.
 - A question gets an answer in words. Reading code to answer it is fine; changing code is not. Offer the change and wait for a go-ahead. A log pasted into a question is part of the question, not a work order.
