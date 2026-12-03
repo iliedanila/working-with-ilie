@@ -15,12 +15,26 @@ Each "where" path is a link to the file here, so a change here reaches every age
 
 ## Set up a new machine
 
+### macOS and Linux
+
 ```bash
 gh repo clone iliedanila/working-with-ilie ~/workspace/working-with-ilie
 ```
 
 ```bash
 ~/workspace/working-with-ilie/install.sh
+```
+
+### Windows
+
+Turn on Developer Mode in Windows Settings, or open PowerShell as Administrator, so Windows allows symbolic links. Then run in PowerShell:
+
+```powershell
+gh repo clone iliedanila/working-with-ilie $HOME\workspace\working-with-ilie
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File $HOME\workspace\working-with-ilie\install.ps1
 ```
 
 The script makes the links. A real file already in a link's place is moved to `~/.working-with-ilie-backup/<time>/`, never deleted. Running it again changes nothing. If `COPILOT_HOME` is set, the Copilot links go there instead of `~/.copilot`.
