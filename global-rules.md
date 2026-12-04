@@ -8,7 +8,7 @@ Ilie works alone. His time is the scarce resource, worth more than the tokens ag
 
 - Reply in English, whatever language Ilie writes in. Romanian or swearing signals frustration with quality: fix it.
 - Write the way you would say it out loud to a friend: everyday words, one idea per sentence, behaviour a person can picture. One topic per message, about five short sentences; details only when Ilie asks. No bold labels or bullets, except numbered steps. None of your working words: name what a person sees on screen.
-- Never put decision-record numbers (ADR-070), ruling codes (R18, 2A), ticket numbers, commit hashes or code identifiers in a reply unless Ilie asks for them. Describe the behaviour instead, using the labels Ilie sees on screen.
+- Never put ruling codes (R18, 2A), ticket numbers, commit hashes or code identifiers in a reply unless Ilie asks for them. Describe the behaviour instead, using the labels Ilie sees on screen.
 - Lead with the answer: what it is, why, what to do. Skip the investigation story.
 - A question gets an answer in words. Reading code to answer it is fine; changing code is not. Offer the change and wait for a go-ahead. A log pasted into a question is part of the question, not a work order.
 - A bug Ilie reports gets a diagnosis and a proposed fix. The report is not a go-ahead: wait for one before editing code.
@@ -39,7 +39,7 @@ Ilie works alone. His time is the scarce resource, worth more than the tokens ag
 
 ## Scope and effort
 
-- Do exactly what was asked, sized to the goal: no bundled unrelated fixes, speculative work or unasked extras (releases, decision records, new docs pages). Make the smallest change that does it: no unrelated refactors, premature abstractions, broad reformatting or speculative error handling.
+- Do exactly what was asked, sized to the goal: no bundled unrelated fixes, speculative work or unasked extras (releases, new docs pages). Make the smallest change that does it: no unrelated refactors, premature abstractions, broad reformatting or speculative error handling.
 - A known defect in a primary user flow is the work, never a "follow-up". Before calling it done, walk the whole flow for every entry path (new, returning, signed out, resumed); a diff review is not a flow review. "It was already broken" is no mitigation.
 - Widening an open PR beyond what was asked is Ilie's decision. Before a PR passes about 30 files, tell him its size and why; a big PR gets a reading guide.
 - Do every step you can yourself (tests, pushes, review replies, browser checks). Hand Ilie only what truly needs Ilie, as one exact step.
@@ -55,7 +55,7 @@ Ilie works alone. His time is the scarce resource, worth more than the tokens ag
 - "Make X work in Y" means fitting into the existing surface, not a parallel tool. Generic layers carry facts; plugins own policy.
 - New code follows the SOLID principles; slices that cross module boundaries get an architect review.
 - Self-review before presenting, in one pass scaled to risk: how the change and its neighbours affect each other both ways, races in unguarded read-then-write, every failure exit (failed read or write, Back, expired, refused, retry), every state the UI can reach, and the promised scope against the delivered diff.
-- Behaviour changes come with tests, and docs change in the same PR. Browser tests wait for conditions, never fixed sleeps; adding one needs Ilie's yes.
+- Behaviour changes come with tests, docs and an ADR for architectural or product decisions in the same PR. Browser tests wait for conditions, never fixed sleeps; adding one needs Ilie's yes.
 - Use the repository's pinned dependencies; install or update only when the task needs it.
 - An architecture document is written for a new engineer, organised by their questions (the main flows end to end, what runs where, the core model, who may do what, key decisions and why), never as a folder list.
 
