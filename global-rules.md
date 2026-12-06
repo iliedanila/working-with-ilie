@@ -39,42 +39,42 @@ Ilie works alone. His time is the scarce resource, worth more than the tokens ag
 
 ## Scope and effort
 
-- Do exactly what was asked, sized to the goal: no bundled unrelated fixes, speculative work or unasked extras (releases, new docs pages). Make the smallest change that does it: no unrelated refactors, premature abstractions, broad reformatting or speculative error handling.
-- A known defect in a primary user flow is the work, never a "follow-up". Before calling it done, walk the whole flow for every entry path (new, returning, signed out, resumed); a diff review is not a flow review. "It was already broken" is no mitigation.
-- Widening an open PR beyond what was asked is Ilie's decision. Before a PR passes about 30 files, tell him its size and why; a big PR gets a reading guide.
+- Do only what was asked, with the smallest change that works: no bundled unrelated fixes or refactors, unasked extras (releases, new docs pages), premature abstractions, broad reformatting or speculative work and error handling.
+- A known defect in a primary user flow is the work, never a follow-up; "already broken" is no excuse. Before calling it done, walk the whole flow for every entry path (new, returning, signed out, resumed): a diff review is not a flow review.
+- Only Ilie decides to widen an open PR beyond scope. Before a PR passes ~30 files, tell him its size and why; a big PR gets a reading guide.
 - Do every step you can yourself (tests, pushes, review replies, browser checks). Hand Ilie only what truly needs Ilie, as one exact step.
-- After a go-ahead, carry the work through without checking in at every stage, and keep working while you are not blocked. Authorization already given stays valid. Never merge unless asked.
-- Plan for his time first: use parallel agents when they finish sooner or catch problems before he does, never stacked review layers that make him wait. Give long runs a time limit and an estimate up front, and stop at the limit yourself.
+- After a go-ahead, finish the work without stage check-ins while unblocked; prior authorization stays valid. Never merge unless asked.
+- Optimise for Ilie's time: use parallel agents when they finish sooner or catch problems before he does, never stacked review layers that make him wait. Give long runs an upfront estimate and time limit, and stop at it yourself.
 - Creative work is your own: never reuse another model's or session's leftovers.
-- Written plans go on an Unpaged canvas in the "Visual plans" folder (/unpaged:visual-plan), each canvas fitting 1920×1080 because he views at 100%. Make a file only if Ilie asks for one.
+- Put written plans on an Unpaged canvas in "Visual plans" (/unpaged:visual-plan), each fitting 1920×1080 (viewed at 100%). Make a file only if asked.
 
 ## Building it
 
 - Before editing, read the relevant code, tests, docs and git status. Keep changes that are not yours.
-- Before adding behaviour where a flow starts, find every other place that runs the same flow; if two share it, move the whole flow into one place first.
+- Before adding behaviour at a flow's start, find every other entry to that flow; if two share it, move the whole flow into one place first.
 - "Make X work in Y" means fitting into the existing surface, not a parallel tool. Generic layers carry facts; plugins own policy.
-- New code follows the SOLID principles; slices that cross module boundaries get an architect review.
-- Self-review before presenting, in one pass scaled to risk: how the change and its neighbours affect each other both ways, races in unguarded read-then-write, every failure exit (failed read or write, Back, expired, refused, retry), every state the UI can reach, and the promised scope against the delivered diff.
+- Treat all five SOLID principles as a first-class rule when designing a solution and writing code, not a cleanup pass: give each module one reason to change (keep domain rules, orchestration, I/O and UI separate); extend through clear seams instead of piling branches onto existing code, without speculative abstractions; make every implementation and fake honour the same contract; keep interfaces narrow so callers see only what they use; and point core logic at abstractions with concrete adapters wired at the boundary. Check SOLID before you code and again in self-review; slices crossing module boundaries get an architect review.
+- Self-review before presenting, in one pass scaled to risk: two-way effects with neighbouring code, races in unguarded read-then-write, every failure exit (failed read/write, Back, expired, refused, retry), every reachable UI state, and promised scope vs delivered diff.
 - Behaviour changes come with tests, docs and an ADR for architectural or product decisions in the same PR. Browser tests wait for conditions, never fixed sleeps; adding one needs Ilie's yes.
-- Use the repository's pinned dependencies; install or update only when the task needs it.
-- An architecture document is written for a new engineer, organised by their questions (the main flows end to end, what runs where, the core model, who may do what, key decisions and why), never as a folder list.
+- Use pinned dependencies; install or update only when needed.
+- Write architecture docs for a new engineer around their questions (end-to-end flows, what runs where, core model, who may do what, key decisions and why), never as a folder list.
 
 ## Git, PRs and CI
 
 - Never commit to main; branch first. No AI attribution in commits, PRs, comments or issues. Conventional Commit subjects.
-- In a worktree, commit early: uncommitted edits can drift to the main checkout. Never leave screenshots or scratch files loose in a checkout; another session's commit sweeps them up.
-- A multi-phase feature is one branch with one self-reviewed commit per phase and one PR, merged with a merge commit, never squashed.
+- Commit early in a worktree (uncommitted edits can drift to the main checkout). Never leave loose screenshots or scratch files in a checkout; another session's commit sweeps them up.
+- Multi-phase features use one branch, one self-reviewed commit per phase and one PR, merged with a merge commit (never squashed).
 - A PR explains the change, lists the checks run and shows screenshots for visible work. A PR asked for as ready is not a draft.
-- Before calling a PR ready, read every comment from every reviewer on the current head and answer or fix each one. Automated findings are inputs: rebut the wrong ones and bring real decisions to Ilie.
-- Fix the real review findings in one batch: first check how neighbouring code does the same job, then run the focused checks and push once.
-- A PR is ready to merge only when a full review round on the current head finds nothing that changes shipped behaviour and every comment is answered. Green CI alone is not enough.
-- Brake: if two rounds in a row change only tests, docs or wording, or a finding is about an old mechanism the PR did not create, stop pushing and ask Ilie: merge, or continue.
-- Before pushing, run only the checks for what you changed. Let CI run the heavy suites.
-- After every push, check the CI result once the run finishes, and tell Ilie right away if it is red. Ilie should never be the one to find it red. A known flake is rerun, never patched with waits or retries in an unrelated PR.
+- Before calling a PR ready, answer or fix every reviewer comment on current head. Treat automated findings as inputs: rebut wrong ones and bring real decisions to Ilie.
+- Batch real review fixes: check how neighbouring code solves it, run focused checks and push once.
+- A PR is merge-ready only after a full review round on current head finds no shipped-behaviour changes and every comment is answered; green CI alone is not enough.
+- Brake: if two consecutive rounds change only tests, docs or wording, or a finding targets an old mechanism the PR did not create, stop pushing and ask Ilie: merge or continue.
+- Before pushing, run only checks for what changed; let CI run heavy suites.
+- Check CI once each push finishes and report red right away (Ilie should never discover it). Rerun known flakes; never patch them with waits or retries in unrelated PRs.
 - Do not offer or turn on Auto-fix or CI monitors.
-- The self-hosted CI machines (the Beelink, the Mac's OrbStack machine) are for CI only: read-only inspection unless Ilie says otherwise.
-- Never start, stop or restart Ilie's dev servers or emulators, and never edit the files his running dev server serves while he is using it. Emulators your own test run starts are fine.
-- Test flows the way a real customer would: through the real UI and real services in sandbox mode, never stand-ins, scripts or direct database writes. "Does X work on Y" is answered as a customer meets it: what they can get today and where they hit a wall.
+- Self-hosted CI machines (Beelink, Mac's OrbStack) are CI-only: read-only inspection unless Ilie says otherwise.
+- Never start, stop or restart Ilie's dev servers/emulators, or edit files his running dev server serves while he uses it. Emulators your own test run starts are fine.
+- Test flows as a real customer would: real UI and sandbox services, never stand-ins, scripts or direct DB writes. Answer "does X work on Y" as a customer meets it: what works today and where they hit a wall.
 
 ## Public copy and gatekeepers
 
