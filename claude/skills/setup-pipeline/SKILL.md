@@ -1,50 +1,51 @@
 ---
 name: setup-pipeline
-description: Replicate the unpaged setup in another repo — the starter AGENTS.md rules file, Claude PR reviews via claude-code-action on the user's Max subscription, plus the Beelink self-hosted runner. Use when Ilie starts a new project, or asks for "the same pipeline/review as unpaged", Claude-reviewed PRs, or free CI minutes in a new or existing repo.
+description: Set up a repository with Ilie's standard pipeline — the starter AGENTS.md rules file plus OwnRunner local CI (ephemeral ARM64 Linux VMs and native Apple Silicon macOS lane) and zero-YAML local subscription PR reviews. Use when Ilie starts a new project, or asks for "the same pipeline/review as unpaged/ownrunner", automated PR reviews, or free local CI in a new or existing repo.
 ---
 
-# Set up the unpaged-style pipeline in this repo
+# Set up the OwnRunner pipeline in this repo
 
-Reference implementation (fetch files with `gh api repos/iliedanila/unpaged/contents/<path> --jq .content | base64 -d`):
+Reference implementations (fetch with `gh api repos/<owner>/<repo>/contents/<path> --jq .content | base64 -d`):
 
-- `.github/workflows/claude-review.yml` — the Claude PR review workflow
-- `.github/workflows/_functions-tests.yml` — the `runner:` input pattern for keeping some callers on hosted runners
-- `docs/self-hosted-runner.md` — Beelink runbook (box prereqs are already done)
+- `iliedanila/unpaged`: `docs/self-hosted-runner.md` — full OwnRunner topology, security posture and operations
+- `iliedanila/ownrunner`: `.github/workflows/ci.yml` — private-repo Linux VM + macOS runner variable pattern
+- `iliedanila/Portside`: `.github/workflows/ci.yml` — macOS CI and release runner variable pattern
+- `unpaged/plugins`: `.github/workflows/ci.yml` — public-repo fork-PR routing to `ubuntu-latest`
 
 ## Part 0 — Project rules
 
-If the repo has no `AGENTS.md`, start it from the starter kit in `~/workspace/working-with-ilie/new-project/` (`AGENTS.md` plus a `CLAUDE.md` that imports it). Fill in its commands, map and architecture sections from the repo itself; leave a section's comment in place when the repo gives nothing to say yet. The Claude review in CI reads only the repo's own files, never Ilie's personal rules, so the repo's rules file is the review bar in Part 1. If the repo already has an `AGENTS.md` or `CLAUDE.md`, keep it and suggest only the missing working-agreement lines.
+If the repo has no `AGENTS.md`, copy `~/workspace/working-with-ilie/new-project/AGENTS.md` and `CLAUDE.md` into the repo root. Fill in the commands, repository map, read-before-changing, and architecture rules from the repo itself; leave a section's comment in place when the repo gives nothing to say yet.
 
-## Part 1 — Claude PR review
+OwnRunner's sandboxed PR reviewers read only the repository's own files, never Ilie's personal global rules, so every review bar (SOLID, ADRs, no AI attribution, architecture boundaries, test requirements) must live in `AGENTS.md`. If the repo already has an `AGENTS.md` or `CLAUDE.md`, keep it and suggest only the missing working-agreement lines.
 
-1. Copy `claude-review.yml` from the reference repo. Keep: triggers (`opened, ready_for_review, synchronize, reopened`), draft skip, per-PR concurrency with cancel-in-progress, 60-min timeout, `claude_code_oauth_token` auth, the allowedTools list, and the `claude_args` pin `--model claude-opus-5` + `--effort max` (user decision 2026-07-24, reversing the earlier "ride the Max default" — the default resolved to `claude-sonnet-5`). No `--fallback-model`: an unavailable Opus 5 should fail loudly, not silently review on a weaker model. Both settings go through `claude_args`; `--max-tokens` is not a CLI flag and would fail the run.
-2. Rewrite the prompt's review bar for THIS repo: if it has an AGENTS.md or CLAUDE.md (Part 0), make that the bar; otherwise correctness bugs, missing tests, and the repo's own conventions. Keep the output rules verbatim: inline comments per issue, ONE summary comment, no style nits, no invented findings on clean diffs.
-3. Secret (user-only, interactive): `claude setup-token`, then `gh secret set CLAUDE_CODE_OAUTH_TOKEN --repo <owner>/<repo>`. The token is account-level — if the user saved one, it can be reused across repos.
-4. Expect the anti-tamper green-skip: the action refuses to run until the workflow file exists identically on the default branch. The PR adding it "passes" in ~20s without reviewing; real reviews start on the first PR after merge. Verify with a small smoke PR (plant a subtle bug; close unmerged).
+## Part 1 — OwnRunner local CI (Linux VM + macOS lane)
 
-## Part 2 — Self-hosted runner (Beelink SER5, home LAN)
+Since December 2026, all local CI and releases run on Ilie's Apple Silicon Mac through **OwnRunner** (Beelink SER5 and Mac OrbStack are retired):
 
-Runners are **repo-scoped** (personal account — no org-level runners), so each new repo needs its own runner instance(s) on the same box. Box prereqs (Docker, Chrome, swap, sleep-mask, systemd services) are done — only registration is needed.
+- **`ownrunner-linux`**: ephemeral ARM64 Ubuntu 24.04 microVMs (`Virtualization.framework`, APFS `clonefile` rootfs destroyed on exit, isolated kernel/network/`/tmp`, Docker `overlay2`, persistent caches, optional Rosetta `linux/amd64` Docker builds, zero host filesystem mounts).
+- **`ownrunner-macos`**: native Apple Silicon macOS + Xcode lane with fresh per-job workspaces and temporary keychains.
 
-1. Mint a registration token (valid 1h, reusable within it):
-   `gh api -X POST repos/<owner>/<repo>/actions/runners/registration-token --jq .token`
-2. On the Beelink (via `ssh` if the user has access set up from this machine — try `ssh beelink` / ask — otherwise hand the user this block), for N=1 (add N=2 only if the repo's CI benefits from parallel jobs):
+Setup steps:
 
-   ```bash
-   mkdir -p ~/actions-runner-<repo>-N && cd ~/actions-runner-<repo>-N
-   RUNNER_URL=$(curl -s https://api.github.com/repos/actions/runner/releases/latest | jq -r '.assets[] | select(.name | test("^actions-runner-linux-x64-[0-9.]+\\.tar\\.gz$")) | .browser_download_url')
-   curl -o actions-runner.tar.gz -L "$RUNNER_URL" && tar xzf actions-runner.tar.gz
-   ./config.sh --url https://github.com/<owner>/<repo> --token <TOKEN> --name beelink-<repo>-N --labels beelink --unattended
-   sudo ./svc.sh install $USER && sudo ./svc.sh start
-   ```
+1. Target OwnRunner via repository-variable expressions so fallback or hosted overrides work cleanly without editing YAML:
+   - **Private repo Linux job:** `runs-on: ${{ vars.OWNRUNNER_LINUX_RUNNER || 'ownrunner-linux' }}`
+   - **Private repo macOS job:** `runs-on: ${{ vars.OWNRUNNER_MACOS_RUNNER || 'ownrunner-macos' }}`
+   - **Public repo Linux job (fork PR safety):** route fork PRs and `pull_request_target` to hosted runners:
+     `runs-on: ${{ ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) || github.event_name == 'pull_request_target') && 'ubuntu-latest' || vars.OWNRUNNER_LINUX_RUNNER || 'ownrunner-linux' }}`
+   - **Public repo macOS job:** never route untrusted fork PRs or `pull_request_target` to native `ownrunner-macos` (OwnRunner fails closed on fork runs).
+2. Add the repository in the **OwnRunner** Mac app under the Repositories tab (or accept OwnRunner's generated workflow-update PR). Enable Rosetta only if the repo builds `linux/amd64` Docker images.
+3. Keep CI, staging/production deploys, and releases on OwnRunner by default — do not silently carve releases out to GitHub-hosted runners unless Ilie asks for a hosted fallback.
+4. Verify a test push or `workflow_dispatch` picks up on `ownrunner-linux` / `ownrunner-macos` (`gh run list` / `gh run view`).
 
-   svc.sh installs a systemd system service: survives reboots, no login needed.
-3. Retarget workflows with `runs-on: beelink`. Rule from unpaged: CI, staging deploys, and reviews go self-hosted; anything release/production-critical stays on `ubuntu-latest` (rare runs fit the free tier; releases must never depend on the home box). Use a `workflow_call` input defaulting to `ubuntu-latest` for shared/reusable workflows.
-4. Verify with `gh api repos/<owner>/<repo>/actions/runners` (status online) — queued jobs get picked up automatically once the runner registers.
+## Part 2 — Zero-YAML automated PR reviews (OwnRunner)
+
+- **Do not add GitHub Actions review workflows** (`claude-review.yml`, `gemini-review.yml`) and **do not add `CLAUDE_CODE_OAUTH_TOKEN` or LLM API keys** to GitHub secrets. All GitHub Actions review workflows were retired across Ilie's repos in favor of OwnRunner's built-in reviews.
+- Enable code review for the repository inside OwnRunner (`sandboxedMacCLI` backend). OwnRunner runs Ilie's local subscription CLIs (`agy` for Gemini, `claude`, `codex`) with host-configured model and reasoning effort in a read-only macOS sandbox with GitHub and cloud credentials stripped, and unconditionally denies outside fork PRs.
+- Make sure the repo's `AGENTS.md` (Part 0) captures all project-specific review criteria and invariants.
 
 ## Hard-won lessons — apply proactively
 
-- The box has 12 threads vs 4 vCPU on hosted: **cap parallel test workers** (e.g. Jest `--maxWorkers=4`) for anything hitting a shared single-threaded resource (emulators, DBs). Symptom otherwise: mass hook/setup timeouts under concurrent jobs.
-- When CI fails only on the runner: **re-run the failed job solo on an idle box first** — it cleanly separates contention from real breakage.
-- Container actions (`uses: docker://...` or Docker-based actions) require a Linux runner — fine on the Beelink, impossible on macOS runners. Never propose the user's laptop as a runner (sleeps, travels, port collisions with dev servers).
-- If jobs sit queued forever: the runner label doesn't exist yet or the box is offline — check runners before debugging workflows.
+- **Never restart or quit Ilie's running OwnRunner app** while CI jobs or deploys are active — restarting OwnRunner cancels in-flight runs.
+- **macOS signed/notarized DMG releases on `ownrunner-macos`** require the Mac to stay unlocked in a logged-in desktop session (screen auto-lock seals the Keychain and breaks Finder DMG layout).
+- **If jobs sit queued >2 minutes** with nothing in progress, check whether the Mac was asleep or OwnRunner is paused before debugging workflow YAML.
+- **If you need an emergency hosted fallback** (e.g. Mac offline), cancel any already-queued run first (changing variables does not retarget queued jobs), temporarily set `OWNRUNNER_LINUX_RUNNER` / `OWNRUNNER_MACOS_RUNNER` to a hosted runner label, dispatch, and reset the variable afterward.

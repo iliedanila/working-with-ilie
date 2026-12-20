@@ -33,6 +33,13 @@ link global-rules.md "$HOME/.gemini/GEMINI.md"
 link claude/agents/architect.md "$HOME/.claude/agents/architect.md"
 link claude/skills/setup-pipeline "$HOME/.claude/skills/setup-pipeline"
 
+# Antigravity (App and CLI): native subagent frontmatter + shared skill.
+link antigravity/agents/architect.md "$HOME/.gemini/config/agents/architect.md"
+link claude/skills/setup-pipeline "$HOME/.gemini/config/skills/setup-pipeline"
+
+# Codex: shared skill (Codex has no global custom-subagents folder).
+link claude/skills/setup-pipeline "$HOME/.codex/skills/setup-pipeline"
+
 # The GitHub Copilot app (and Copilot CLI): the same rules, agent and skill.
 # Copilot reads the agent's Claude tool names as its own (Read is its view tool).
 COPILOT="${COPILOT_HOME:-$HOME/.copilot}"
