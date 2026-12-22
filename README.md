@@ -6,9 +6,9 @@ The rules and helpers that every coding agent on this machine uses, in every pro
 
 | File | What it is | Where the agents read it |
 | --- | --- | --- |
-| `global-rules.md` | How to work with Ilie: talking, decisions, checks, scope, git, PRs, CI, public copy | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` (Antigravity; Gemini CLI reads it too), `~/.copilot/copilot-instructions.md` (the Copilot app and Copilot CLI) |
-| `claude/agents/architect.md` | The architecture reviewer agent (Claude & Copilot tool frontmatter) | `~/.claude/agents/architect.md`, `~/.copilot/agents/architect.agent.md` |
-| `antigravity/agents/architect.md` | The same architecture reviewer with Antigravity-native tool frontmatter (`subagent: true`) | `~/.gemini/config/agents/architect.md` |
+| `global-rules.md` | How to work with Ilie: architect/implementer split, sparring, change diagrams, checks, scope, git, PRs, CI, public copy | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` (Antigravity; Gemini CLI reads it too), `~/.copilot/copilot-instructions.md` (the Copilot app and Copilot CLI) |
+| `claude/agents/architect.md` | Structural second-pair-of-eyes reviewer supporting Ilie as architect (Claude & Copilot tool frontmatter) | `~/.claude/agents/architect.md`, `~/.copilot/agents/architect.agent.md` |
+| `antigravity/agents/architect.md` | The same structural reviewer with Antigravity-native tool frontmatter (`subagent: true`) | `~/.gemini/config/agents/architect.md` |
 | `claude/skills/setup-pipeline/` | Sets a repo up with the starter rules file plus OwnRunner local CI and zero-YAML PR reviews | `~/.claude/skills/setup-pipeline`, `~/.copilot/skills/setup-pipeline`, `~/.gemini/config/skills/setup-pipeline`, `~/.codex/skills/setup-pipeline` |
 | `new-project/` | Starter `AGENTS.md` and `CLAUDE.md` for a new repository | copied into the repo by setup-pipeline |
 

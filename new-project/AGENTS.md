@@ -23,6 +23,7 @@ Shared guidance for coding agents and automated PR reviewers working on <project
 - Verify facts from the current checkout before asserting them. If a check errors or returns nothing, say so instead of reporting success. Call out skipped checks, risks and assumptions; never present unverified behaviour as complete.
 - Before editing, read the relevant code, tests, docs and `git status`. Keep changes that are not yours.
 - Make the smallest change that does what was asked: no unrelated refactors, premature abstractions, broad reformatting or speculative error handling.
+- Architectural decisions (boundaries, state ownership, data flow, failure modes) belong to the human architect; surface mid-build surprises that bend them instead of working around them silently.
 - Follow all five SOLID principles from design through review: keep domain rules, orchestration, I/O and UI separate; extend through clear seams without speculative abstractions; keep fakes contract-identical to production adapters; keep interfaces narrow; and depend on abstractions at module boundaries.
 - For a bug, find the root cause and add a focused reproduction test when practical. No speculative fixes.
 - Behaviour changes come with focused tests, updated documentation and an ADR for architectural or product decisions in the same PR.
@@ -36,5 +37,5 @@ Shared guidance for coding agents and automated PR reviewers working on <project
 - Conventional Commit subjects such as `feat(scope): ...`, `fix(scope): ...` or `docs: ...`.
 - Never include AI attribution in commits, PRs, comments or code.
 - A multi-phase feature is one branch with one self-reviewed commit per phase and one PR, merged with a merge commit, never squashed.
-- A PR explains the change, lists the checks run and shows screenshots for visible work.
+- A PR explains the architectural who, why, and how of the change (attaching any change diagram alongside the plan), lists the checks run, and shows screenshots for visible work.
 - Address review comments as one batch: for each, find every place that does the same job and fix them the way their neighbours already do, then run the checks once and push once.
