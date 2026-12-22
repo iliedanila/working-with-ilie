@@ -41,5 +41,5 @@ Shared guidance for coding agents and automated PR reviewers working on <project
 - Conventional Commit subjects such as `feat(scope): ...`, `fix(scope): ...` or `docs: ...`.
 - Never include AI attribution in commits, PRs, comments or code.
 - A feature is built in slices of one idea each: one branch, one self-reviewed commit per slice and one PR, merged with a merge commit, never squashed.
-- A PR opens with what changed in the design and why, or says the design did not change. It then lists the checks run and shows screenshots for visible work.
+- A PR opens with what changed in the design and why, with a link to its change diagram, or says the design did not change. It then lists the checks run and shows screenshots for visible work.
 - Address review comments as one batch: for each, find every place that does the same job and fix them the way their neighbours already do, then run the checks once and push once.
