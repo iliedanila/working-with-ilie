@@ -6,7 +6,7 @@ The rules and helpers that every coding agent on this machine uses, in every pro
 
 | File | What it is | Where the agents read it |
 | --- | --- | --- |
-| `global-rules.md` | How to work with Ilie: talking, decisions, checks, scope, git, PRs, CI, public copy | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` (Antigravity; Gemini CLI reads it too), `~/.copilot/copilot-instructions.md` (the Copilot app and Copilot CLI) |
+| `global-rules.md` | How to work with Ilie: architect and implementer, talking, decisions, checks, scope, building, git, PRs, CI, public copy | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` (Antigravity; Gemini CLI reads it too), `~/.copilot/copilot-instructions.md` (the Copilot app and Copilot CLI) |
 | `claude/agents/architect.md` | The architecture reviewer agent (Claude & Copilot tool frontmatter) | `~/.claude/agents/architect.md`, `~/.copilot/agents/architect.agent.md` |
 | `antigravity/agents/architect.md` | The same architecture reviewer with Antigravity-native tool frontmatter (`subagent: true`) | `~/.gemini/config/agents/architect.md` |
 | `claude/skills/setup-pipeline/` | Sets a repo up with the starter rules file plus OwnRunner local CI and zero-YAML PR reviews | `~/.claude/skills/setup-pipeline`, `~/.copilot/skills/setup-pipeline`, `~/.gemini/config/skills/setup-pipeline`, `~/.codex/skills/setup-pipeline` |
@@ -52,4 +52,4 @@ What does not belong here: rules about one product (they go in that repository's
 
 ## Start a new project
 
-Ask the agent to set the project up (the setup-pipeline skill). It copies `new-project/AGENTS.md` and `new-project/CLAUDE.md` into the repo and fills in the commands, map and architecture sections. Automated PR reviewers read only the repository's own files, so the repo's `AGENTS.md` is what they hold a PR to.
+Ask the agent to set the project up (the setup-pipeline skill). It copies `new-project/AGENTS.md` and `new-project/CLAUDE.md` into the repo and fills in the commands, repository map and architecture sections, and offers to draw the project's architecture map once there is code. Automated PR reviewers read only the repository's own files, so the repo's `AGENTS.md` is what they hold a PR to.
