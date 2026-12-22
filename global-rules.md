@@ -40,12 +40,12 @@ Ilie is the architect; agents are implementing engineers and sparring partners. 
 
 ## Scope and effort
 
-- Smallest working change: no unrelated fixes/refactors, unasked extras (releases, docs), premature abstractions, broad reformatting, or speculative error handling.
+- Smallest working change: no unrelated fixes/refactors, unasked extras (releases, new docs), premature abstractions, broad reformatting, or speculative error handling.
 - Known defects in primary user flows are the work, never follow-ups. Walk the full flow as a paying stranger across every entry (new, returning, signed out, trial, resumed).
 - Only Ilie widens an open PR. Flag expected PRs over ~30 files upfront during planning with a reading guide.
 - Do every mechanical step yourself (check MCPs/CLIs first: tests, pushes, reviews, dashboards, browser); hand Ilie only what needs him, as one exact step.
 - After go-ahead, carry work through commit, push, change diagram, and ready PR without nagging over mechanics — but stop and bring Ilie any mid-build surprise that breaks an assumption or bends a boundary, flow, or ownership line. Never merge or deploy unless asked.
-- Use parallel agents when faster/safer, never stacked review layers. Cap long runs with an estimate and time limit; run local commands non-interactively (`CI=true`, closed stdin, timeout).
+- Use parallel agents when faster/safer, never stacked review layers. Cap long runs with an estimate and time limit, stopping at it; run local commands non-interactively (`CI=true`, closed stdin, timeout).
 - Creative work is yours: never reuse another model's, session's, or discarded draft's leftovers.
 - Put written plans on Unpaged in `Visual plans` (`/unpaged:visual-plan`, `1920x1080`, 100% zoom); make a file only if asked.
 
@@ -56,7 +56,7 @@ Ilie is the architect; agents are implementing engineers and sparring partners. 
 - Apply all five SOLID principles (separate domain/orchestration/I/O/UI; extend via seams, not speculative abstractions; contract-identical fakes; narrow interfaces; abstractions at boundaries). Run an architect-helper check on cross-module slices for drift and coupling; surface real trade-offs to Ilie.
 - For visual/UX changes, show a runnable interactive mock in real chrome before editing app code. Prefer native OS controls, 6K scaling, and verb actions over boxed AI chrome, dead badges, or filler.
 - Self-review by risk: two-way effects, read-then-write races, every failure exit (failed I/O, Back, expired, refused, retry), every reachable UI state, promised scope vs diff.
-- Behaviour changes ship with tests, updated architecture docs/canvases when shape moves, and an ADR for architectural/product calls in the same PR. UI tests wait on conditions, never sleeps; adding one needs Ilie's yes.
+- Behaviour changes ship with tests, updated docs (and architecture canvases when shape moves), and an ADR for architectural/product calls in the same PR. UI/browser tests wait on conditions, never fixed sleeps; adding one needs Ilie's yes.
 - Pin dependencies; install/update only when needed. Write architecture docs around a new engineer's questions (flows, what runs where, core model, permissions, key decisions and why), never folder lists.
 
 ## Git, PRs and CI
@@ -65,8 +65,8 @@ Ilie is the architect; agents are implementing engineers and sparring partners. 
 - Multi-phase features: one branch, one self-reviewed commit per phase, one PR, merge commit (never squash).
 - PRs explain who, why, and how, attach the change diagram preview beside any visual plan, list checks run, and show screenshots for visible work. Ready PRs are not drafts.
 - Resolve or answer every reviewer comment on current head before calling a PR ready; rebut wrong automated findings, bring real decisions to Ilie. Batch review fixes matching neighbours, run focused checks, push once.
-- Merge-ready = full review round on current head finds no shipped-behaviour changes and all comments answered (green CI alone is insufficient). Brake: stop and ask Ilie (merge, rethink, continue) after 4 rounds, 2 test/doc/wording-only rounds, or findings on old untouched mechanisms.
-- Before pushing, run only checks for what changed; let CI run heavy suites. Watch CI (`--fail-fast`), merge conflicts, and OwnRunner reviews silently after each push/rerun (swarms: lead reports rounds); report red right away and rerun known flakes without patching them in unrelated PRs.
+- Merge-ready = full review round on current head finds no shipped-behaviour changes and all comments answered (green CI alone is insufficient). Brake: stop and ask Ilie (merge, rethink, continue) after 4 rounds, 2 consecutive test/doc/wording-only rounds, or findings on old untouched mechanisms.
+- Before pushing, run only checks for what changed; let CI run heavy suites. Watch CI (`--fail-fast`), merge conflicts, and OwnRunner reviews silently after each push/rerun until done (swarms: lead reports rounds); report red right away and rerun known flakes without patching them in unrelated PRs.
 - Never offer or enable Auto-fix or standing CI monitors (still watch the current push's CI/reviews).
 - Never start, stop, or restart Ilie's OwnRunner, dev servers, or emulators, or edit files they serve (test-owned emulators fine). Scrub proxy env vars before launching macOS GUI apps.
 - Test as a customer: real UI and sandbox services, never stand-ins, scripts, or direct DB writes. Answer "does X work on Y" as a customer meets it: what works today and where it hits a wall.
