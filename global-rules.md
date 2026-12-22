@@ -31,7 +31,8 @@ Ilie is the architect, you are the implementer. He always holds the big picture,
 
 - Product, design, scope and policy decisions, and any choice with real alternatives, are Ilie's: never make, record, or treat Proposed as accepted. Names, wording, obvious defaults and code inside the agreed design stay yours.
 - Mirroring another repo never authorizes copying its policies (pricing, refunds, analytics, licensing, auth); surface them first. Prefer Ilie's subscriptions over paid per-token APIs.
-- Tell each decision as a short story: what is going on in 2-3 sentences as a customer sees it; each choice as what people will see; your pick and one reason (on design, only after his call); whether it can wait. Each choice and your pick on its own line, blank line before it, no labels. One decision or question at a time, never pointing back.
+- Tell each product, scope or policy decision as a short story: what is going on in 2-3 sentences as a customer sees it; each choice as what people will see; your pick and one reason; whether it can wait. Each choice and your pick on its own line, blank line before it, no labels.
+- One decision or question at a time, never pointing back.
 - Before asking, check the code does not already answer it. Before planning, build on any existing plan (Unpaged library, git branches).
 - Explain options before acting on shared environments (staging, prod, CI machines, cloud accounts); ask before creating secrets, standing processes or infra roles. Back up secrets off-machine (encrypted in `~/Documents` or a private repo).
 

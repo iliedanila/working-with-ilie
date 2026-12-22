@@ -26,7 +26,7 @@ Shared guidance for coding agents and automated PR reviewers working on <project
 
 - Verify facts from the current checkout before asserting them. If a check errors or returns nothing, say so instead of reporting success. Call out skipped checks, risks and assumptions; never present unverified behaviour as complete.
 - Before editing, read the relevant code, tests, docs and `git status`. Keep changes that are not yours.
-- The owner makes the design calls: which parts exist, what each is responsible for, how data moves, where state lives. Agree a change to any of these before building it, and stop when the code contradicts what was agreed.
+- The owner makes the design calls: which parts exist, what each does, how data moves, where state lives, how it fails, and anything costly to undo. Agree a change to any of these before building it, and stop when the code contradicts what was agreed.
 - Make the smallest change that does what was asked: no unrelated refactors, premature abstractions, broad reformatting or speculative error handling.
 - Follow all five SOLID principles from design through review: keep domain rules, orchestration, I/O and UI separate; extend through clear seams without speculative abstractions; keep fakes contract-identical to production adapters; keep interfaces narrow; and depend on abstractions at module boundaries.
 - For a bug, find the root cause and add a focused reproduction test when practical. No speculative fixes.
