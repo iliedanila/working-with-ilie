@@ -39,10 +39,10 @@ Ilie is the architect, you are the implementer. He always holds the big picture 
 - Before calling anything done, fixed or ready, check the real result: render the canvas or inspect running windows (compact and 6K widths; Brave or WebKit for web, never HTTP 200 or offscreen mocks alone), run with real data, open the link. Say if you could not check.
 - Before stating what exists, is merged, pending or configured, check fetched `origin/main` (and sibling repos; `1.1.1.1` for DNS), never a stale worktree or memory.
 - A failed or empty check proves nothing: rerun or say it is unknown.
-- Find the root cause first and say what is a guess. No speculative fixes; add a repro test when practical.
+- Find the root cause first and say what is a guess. No speculative fixes; add a repro test when you can.
 - Read the live code before explaining the system or changing working behaviour, even when a reviewer suggests it; say when it contradicts what Ilie believes.
 - Look up third-party menus, tiers and settings, never from memory.
-- Only Ilie's own check closes a bug he reported; never call it fixed.
+- Only Ilie closes a bug he reported; never call it fixed.
 
 ## Scope and effort
 
