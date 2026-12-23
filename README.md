@@ -6,8 +6,8 @@ The rules and helpers that every coding agent on this machine uses, in every pro
 
 | File | What it is | Where the agents read it |
 | --- | --- | --- |
-| `global-rules.md` | How to work with Ilie: talking, decisions, checks, scope, git, PRs, CI, public copy | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` (Antigravity; Gemini CLI reads it too), `~/.copilot/copilot-instructions.md` (the Copilot app and Copilot CLI) |
-| `claude/agents/architect.md` | The architecture reviewer agent (Claude & Copilot tool frontmatter) | `~/.claude/agents/architect.md`, `~/.copilot/agents/architect.agent.md` |
+| `global-rules.md` | How to work with Ilie: architect and implementer, talking, decisions, checks, scope, building, git, PRs, CI, public copy | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` (Antigravity; Gemini CLI reads it too), `~/.copilot/copilot-instructions.md` (the Copilot app and Copilot CLI) |
+| `claude/agents/architect.md` | The architecture reviewer agent, Ilie's second pair of eyes on the design (Claude & Copilot tool frontmatter) | `~/.claude/agents/architect.md`, `~/.copilot/agents/architect.agent.md` |
 | `antigravity/agents/architect.md` | The same architecture reviewer with Antigravity-native tool frontmatter (`subagent: true`) | `~/.gemini/config/agents/architect.md` |
 | `claude/skills/setup-pipeline/` | Sets a repo up with the starter rules file plus OwnRunner local CI and zero-YAML PR reviews | `~/.claude/skills/setup-pipeline`, `~/.copilot/skills/setup-pipeline`, `~/.gemini/config/skills/setup-pipeline`, `~/.codex/skills/setup-pipeline` |
 | `new-project/` | Starter `AGENTS.md` and `CLAUDE.md` for a new repository | copied into the repo by setup-pipeline |
@@ -46,10 +46,10 @@ In the Copilot app the rules, the architect agent and the setup-pipeline skill a
 
 Edit `global-rules.md` here on a branch, open a PR and merge it. The links mean the checked-out version is the one the agents read, from the next session on.
 
-Keep `global-rules.md` under 10,000 bytes (about 2,500 tokens): every session of every agent loads it before the first message. Antigravity also cuts any rules file at 24,000 bytes and fits all its always-loaded rules into 20,000 tokens. Adding a rule means tightening or merging another. Check with `wc -c global-rules.md`.
+Keep `global-rules.md` under 12,000 bytes (about 3,000 tokens), a hard cap: every session of every agent loads it before the first message. The room is for clear wording, not for more rules. Antigravity also cuts any rules file at 24,000 bytes and fits all its always-loaded rules into 20,000 tokens. Adding a rule means merging or removing another, never clipping words that carry meaning. Check with `wc -c global-rules.md`.
 
 What does not belong here: rules about one product (they go in that repository's `AGENTS.md`), and the agents' memory notes (they quote conversations and stay on this machine).
 
 ## Start a new project
 
-Ask the agent to set the project up (the setup-pipeline skill). It copies `new-project/AGENTS.md` and `new-project/CLAUDE.md` into the repo and fills in the commands, map and architecture sections. Automated PR reviewers read only the repository's own files, so the repo's `AGENTS.md` is what they hold a PR to.
+Ask the agent to set the project up (the setup-pipeline skill). It copies `new-project/AGENTS.md` and `new-project/CLAUDE.md` into the repo and fills in the commands, repository map and architecture sections, and offers to draw the project's architecture map once there is code. Automated PR reviewers read only the repository's own files, so the repo's `AGENTS.md` is what they hold a PR to.
