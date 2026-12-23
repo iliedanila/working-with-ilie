@@ -12,7 +12,7 @@ Shared guidance for coding agents and automated PR reviewers working on <project
 
 ## Architecture map
 
-<!-- Fill in: the link to the project's Unpaged architecture canvas, and one line on what the system does. -->
+<!-- Fill in: the link to the project's Unpaged architecture canvas, and one line on what the system does. In a public repository use the canvas's edit link only, never a view or join link. -->
 
 ## Read before changing
 
@@ -41,5 +41,5 @@ Shared guidance for coding agents and automated PR reviewers working on <project
 - Conventional Commit subjects such as `feat(scope): ...`, `fix(scope): ...` or `docs: ...`.
 - Never include AI attribution in commits, PRs, comments or code.
 - A feature is built in slices of one idea each: one branch, one self-reviewed commit per slice and one PR, merged with a merge commit, never squashed.
-- A PR opens with what changed in the design and why, with a link to its change diagram, or says the design did not change. It then lists the checks run and shows screenshots for visible work.
+- A PR opens with what changed in the design and why, with a link to its change diagram, or says the design did not change. In a public repository that is the diagram's edit link only: an Unpaged view or join link gives a collaborator seat to anyone who opens it. It then lists the checks run and shows screenshots for visible work.
 - Address review comments as one batch: for each, find every place that does the same job and fix them the way their neighbours already do, then run the checks once and push once.

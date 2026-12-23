@@ -46,7 +46,7 @@ In the Copilot app the rules, the architect agent and the setup-pipeline skill a
 
 Edit `global-rules.md` here on a branch, open a PR and merge it. The links mean the checked-out version is the one the agents read, from the next session on.
 
-Keep `global-rules.md` under 10,000 bytes (about 2,500 tokens): every session of every agent loads it before the first message. Antigravity also cuts any rules file at 24,000 bytes and fits all its always-loaded rules into 20,000 tokens. Adding a rule means tightening or merging another. Check with `wc -c global-rules.md`.
+Keep `global-rules.md` under 12,000 bytes (about 3,000 tokens), a hard cap: every session of every agent loads it before the first message. The room is for clear wording, not for more rules. Antigravity also cuts any rules file at 24,000 bytes and fits all its always-loaded rules into 20,000 tokens. Adding a rule means merging or removing another, never clipping words that carry meaning. Check with `wc -c global-rules.md`.
 
 What does not belong here: rules about one product (they go in that repository's `AGENTS.md`), and the agents' memory notes (they quote conversations and stay on this machine).
 
