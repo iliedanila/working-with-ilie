@@ -16,7 +16,7 @@ Reference implementations (fetch with `gh api repos/<owner>/<repo>/contents/<pat
 
 If the repo has no `AGENTS.md`, copy `~/workspace/working-with-ilie/new-project/AGENTS.md` and `CLAUDE.md` into the repo root. Fill in the commands, repository map, read-before-changing, and architecture rules from the repo itself; leave a section's comment in place when the repo gives nothing to say yet.
 
-Once the repo has code, offer Ilie its architecture map: Unpaged's architecture command (`/unpaged:architecture` in Claude Code) draws it. Link the canvas in the `AGENTS.md` architecture map section.
+Once the repo has code, offer Ilie its architecture map: `/unpaged:architecture` draws it in Claude Code, Copilot and Antigravity. Unpaged's Codex plugin has no architecture command, so in Codex say so and leave the map for one of the others. Link the canvas in the `AGENTS.md` architecture map section.
 
 OwnRunner's sandboxed PR reviewers read only the repository's own files, never Ilie's personal global rules, so every review bar (SOLID, ADRs, no AI attribution, architecture boundaries, test requirements) must live in `AGENTS.md`. If the repo already has an `AGENTS.md` or `CLAUDE.md`, keep it and suggest only the missing working-agreement lines.
 
